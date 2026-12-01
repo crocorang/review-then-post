@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+state/
+inbox/
+drafts/
+*.token
+token
+pair_code.txt
+*.log
+*.pid
+*.bak
+*.bak-*
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
