@@ -33,7 +33,7 @@ Guarantees:
    ./run.sh start     # also: check (start if not running), stop, status
    ```
 
-   Or run it in the foreground: `python3 bot.py`.
+   Or run it in the foreground. Only `run.sh` reads `.env`, so load it first: `set -a; . ./.env; set +a; python3 bot.py`.
 5. On first start the bot writes a one-time pair code to `state/pair_code.txt`. Open a private chat with your bot and send `/start <code>`. You are now the owner.
 6. In the group or channel, send `/bind <topic>` once in each topic (or in the channel itself) you want to use. Built-in topic labels, used only for routing: `news`, `market`, `airdrops`, `unlocks_whales`, `hacks_security`, `x_algorithm`, `weekly_recap`, `general`. The text of an item can be any content. If the bot username is in the command (`/bind@your_bot news`) that works too.
 
