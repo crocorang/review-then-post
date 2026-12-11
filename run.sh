@@ -10,7 +10,9 @@ case "${1:-check}" in
   start|check)
     if running; then echo "running pid $(cat $PID)"; exit 0; fi
     nohup python3 -u bot.py >> state/bot.log 2>&1 &
-    echo $! > "$PID"; echo "started pid $!";;
+    echo $! > "$PID"; sleep 1
+    if running; then echo "started pid $(cat $PID)"
+    else rm -f "$PID"; echo "failed to start, last log lines:"; tail -n 5 state/bot.log; exit 1; fi;;
   stop) running && kill "$(cat $PID)"; rm -f "$PID"; echo stopped;;
   status) running && echo "running pid $(cat $PID)" || { echo "not running"; exit 1; };;
 esac
