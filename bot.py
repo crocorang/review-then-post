@@ -122,7 +122,7 @@ def norm_url(u):
     else: q = urlencode(sorted((k, v) for k, v in parse_qsl(p.query) if not k.lower().startswith("utm_") and k.lower() not in TRACKING))
     return host + path + ("?" + q if q else "")
 
-def norm_text(t): return " ".join(re.sub(r"[^a-z0-9$%.]+", " ", t.lower()).split())
+def norm_text(t): return " ".join(re.sub(r"[^\w$%.]+", " ", t.lower()).split())  # \w keeps non-ASCII letters (Turkish, CJK, Cyrillic)
 
 def find_dup(d):
     src, txt, cut = norm_url(d["source"]), norm_text(d["text"]), now() - DUP_WINDOW

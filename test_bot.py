@@ -136,6 +136,16 @@ class T(unittest.TestCase):
         drop("u2.json", {"topic": "news", "text": "Totally different words here.", "source": "https://x.com/binance/status/9", "from_bot": "b"})
         bot.ingest(); self.assertEqual(len(bot.S["items"]), 3)
 
+    def test_dedupe_non_latin_text(self):
+        # text with no ASCII letters used to normalize to "" and every such item matched the last one
+        self.item("news", "比特币突破十万美元", "https://example.com/zh1")
+        self.item("news", "以太坊现货获批", "https://example.com/zh2")
+        self.item("news", "Bitcoin bugün şimdiye kadarki en yüksek seviyeye çıktı", "https://example.com/tr1")
+        self.item("news", "Ethereum ETF onayı sonunda geldi, piyasa coştu", "https://example.com/tr2")
+        self.assertEqual(len(bot.S["items"]), 4)
+        drop("same.json", {"topic": "news", "text": "比特币突破十万美元", "source": "https://example.com/zh3", "from_bot": "b"})
+        bot.ingest(); self.assertEqual(len(bot.S["items"]), 4)  # a real repeat is still caught
+
     def test_daily_cap(self):
         for n in range(18):
             drop(f"c{n:02}.json", {"topic": "news", "text": f"Unique item {n} " + chr(97 + n) * 40, "source": f"https://s.com/{n}", "from_bot": "b"})
