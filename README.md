@@ -82,4 +82,4 @@ The tests use a fake Telegram API and a temporary folder. They never touch the n
 
 ## License
 
-MIT, see `LICENSE`. The copyright line is year-only; set the name you want before you publish.
+MIT, see `LICENSE`.
