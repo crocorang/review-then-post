@@ -3,7 +3,7 @@
 import difflib, json, os, re, secrets, sys, time, urllib.request, urllib.error
 from urllib.parse import urlsplit, parse_qsl, urlencode
 from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 HOME = os.environ.get("REVIEWPOST_HOME") or os.path.dirname(os.path.abspath(__file__))
 INBOX = os.path.join(HOME, "inbox")
@@ -13,7 +13,8 @@ STATE_DIR = os.path.join(HOME, "state")
 STATE_FILE = os.path.join(STATE_DIR, "state.json")
 PAIR_FILE = os.path.join(STATE_DIR, "pair_code.txt")
 WEEKLY_DIR = os.path.join(STATE_DIR, "weekly")
-TZ = ZoneInfo(os.environ.get("REVIEWPOST_TZ") or "UTC")  # e.g. REVIEWPOST_TZ=Europe/London
+try: TZ = ZoneInfo(os.environ.get("REVIEWPOST_TZ") or "UTC")  # e.g. REVIEWPOST_TZ=Europe/London
+except ZoneInfoNotFoundError: sys.exit(f"REVIEWPOST_TZ={os.environ['REVIEWPOST_TZ']!r} is not a known IANA time zone (example: Europe/London)")
 TOPICS = {"news": "News", "market": "Market", "airdrops": "Airdrops",
           "unlocks_whales": "Unlocks & Whales", "hacks_security": "Hacks & Security",
           "x_algorithm": "X Algorithm", "weekly_recap": "Weekly Recap", "general": "General"}
