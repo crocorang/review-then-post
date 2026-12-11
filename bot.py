@@ -80,6 +80,8 @@ def validate(d):
     if len(t) > MAX_TEXT: return f"text too long ({len(t)} > {MAX_TEXT})"
     if not isinstance(d.get("source"), str) or not re.match(r"^https?://\S+$", d["source"]):
         return "source must be http(s) URL"
+    try: norm_url(d["source"])
+    except ValueError: return "source is not a valid URL"
     return None
 
 def ingest():

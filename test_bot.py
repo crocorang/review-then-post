@@ -35,10 +35,11 @@ class T(unittest.TestCase):
         drop("c.json", {"topic": "news", "text": "x" * 601, "source": "https://a"})
         drop("d.json", {"topic": "news", "text": "ok", "source": "ftp://a"})
         drop("e.json", "{not json")
+        drop("g.json", {"topic": "news", "text": "ok", "source": "http://[bad"})  # urlsplit raises ValueError
         drop("f.json.tmp", "{}")
         bot.ingest()
         rej = sorted(f for f in os.listdir(bot.REJECTED) if f.endswith(".json"))
-        self.assertEqual(rej, ["a.json", "b.json", "c.json", "d.json", "e.json"])
+        self.assertEqual(rej, ["a.json", "b.json", "c.json", "d.json", "e.json", "g.json"])
         self.assertIn("unknown topic", bot.rd(os.path.join(bot.REJECTED, "a.json.reason.txt")))
         self.assertEqual(bot.S["items"], {})
         self.assertTrue(os.path.exists(os.path.join(bot.INBOX, "f.json.tmp")))  # tmp ignored
